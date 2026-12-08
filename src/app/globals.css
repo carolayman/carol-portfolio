@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f5f8fd;
+  --foreground: #0f1a36;
+  --secondary: #495878;
+  --primary: #27479e;
+  --primary-hover: #182f73;
+  --on-primary: #ffffff;
+  --border: #d7e0f1;
+  --shape: #cbdaf8;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a1122;
+  --foreground: #eef3ff;
+  --secondary: #aebbdb;
+  --primary: #91adff;
+  --primary-hover: #b8caff;
+  --on-primary: #0a1122;
+  --border: #243256;
+  --shape: #1d2e5c;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-border: var(--border);
+  --color-shape: var(--shape);
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-grow: grow 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-marquee: marquee 18s linear infinite;
+
+  --animate-wave: wave 2.4s ease-in-out infinite;
+
+  @keyframes wave {
+    50% { scale: 1 0.4; }
+  }
+  @keyframes rise {
+    from { opacity: 0; translate: 0 50px; }
+  }
+  @keyframes grow {
+    from { scale: 1 0; }
+  }
+  @keyframes float {
+    50% { translate: 0 -16px; }
+  }
+  @keyframes marquee {
+    to { translate: -50% 0; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Living background: drifting blue color behind a fine dot pattern */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  inset: -25%;
+  background:
+    radial-gradient(circle at 25% 30%, rgb(86 130 255 / 0.32), transparent 28%),
+    radial-gradient(circle at 75% 25%, rgb(70 200 245 / 0.28), transparent 26%),
+    radial-gradient(circle at 60% 75%, rgb(140 110 250 / 0.22), transparent 30%);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  inset: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--primary) 28%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-8%, -4%) rotate(-6deg);
+  }
+  to {
+    transform: translate(8%, 6%) rotate(10deg) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+/* Reading progress bar under the navbar (browsers without support just hide it) */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--primary);
+    transform-origin: left;
+    animation: progress linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes progress {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* Timeline line fills as you scroll through the projects */
+.timeline {
+  view-timeline-name: --projects;
+}
+
+@supports (animation-timeline: view()) {
+  .timeline-fill {
+    transform-origin: top;
+    animation: fill linear both;
+    animation-timeline: --projects;
+    animation-range: cover 15% cover 85%;
+  }
+}
+
+@keyframes fill {
+  from {
+    scale: 1 0;
+  }
 }
