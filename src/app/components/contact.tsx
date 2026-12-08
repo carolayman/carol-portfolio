@@ -74,11 +74,10 @@ export default function Contact() {
           >
             Let&apos;s work <span className="text-primary">together.</span>
           </h2>
-
           <p className="mt-3 max-w-xl text-sm leading-7 text-secondary sm:text-base">
-            I&apos;m open to Junior Software Developer opportunities across
-            frontend and backend development. Have a project or opportunity
-            in mind? Let&apos;s talk.
+            I&apos;m open to Junior Frontend Developer opportunities, especially
+            in React.js and Next.js. Have a project or opportunity in mind?
+            Let&apos;s talk.
           </p>
         </div>
 
@@ -106,8 +105,8 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="mt-3 inline-flex items-center gap-2 rounded-full bg-on-primary px-3.5 py-2 text-xs font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lg"
-              >
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-on-primary px-4 py-2 text-sm font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lg"
+                >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
                 <span aria-live="polite">
                   {copied ? "Copied!" : "Copy email"}
@@ -188,7 +187,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => setTopic(item)}
                     aria-pressed={topic === item}
-                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                       topic === item
                         ? "border-primary bg-primary text-on-primary"
                         : "border-border hover:border-primary hover:text-primary"
@@ -286,8 +285,11 @@ export default function Contact() {
             © 2026 Carol Ayman. Built with Next.js, TypeScript and Tailwind CSS.
           </p>
 
-          <a href="#home" className="hover:text-primary">
-            Back to top ↑
+          <a
+            href="#home"
+            className="inline-flex min-h-11 items-center hover:text-primary"
+          >
+            Back to top  ↑
           </a>
         </footer>
       </div>

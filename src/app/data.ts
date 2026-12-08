@@ -15,8 +15,13 @@ export type Project = {
   github: string;
   live?: string;
   image?: string;
+  screenshots?: string[];
   visual?: "tickets" | "video";
   featured?: boolean;
+  demoAccount?: {
+    email: string;
+    password: string;
+  };
 };
 
 export const projects: Project[] = [
@@ -35,6 +40,16 @@ export const projects: Project[] = [
     github: "https://github.com/carolayman/BuyHub",
     live: "https://buyhub-chi.vercel.app/",
     featured: true,
+    screenshots: [
+      "/buyhub-home.png",
+      "/buyhub-products.png",
+      "/buyhub-productdetails.png",
+      "/buyhub-cart.png",
+    ],
+    demoAccount: {
+      email: "demoo@gmail.com",
+      password: "Pa$$w0rd!",
+    },
   },
   {
     name: "Linky",
@@ -45,6 +60,15 @@ export const projects: Project[] = [
     stack: ["React.js", "JavaScript", "React Query", "Context API"],
     github: "https://github.com/carolayman/linky-social-app",
     live: "https://linky-social-app.vercel.app/",
+    screenshots: [
+      "/linky-home.png",
+      "/linky-profile.png",
+      "/linky-changepassword.png",
+    ],
+    demoAccount: {
+      email: "demoo@gmail.com",
+      password: "Pa$$w0rd!",
+    },
   },
   {
     name: "Ticketaya",
@@ -65,6 +89,11 @@ export const projects: Project[] = [
     description:
       "Recipe discovery with search, category filtering and detailed recipe views, powered by TheMealDB API.",
     stats: [],
+    screenshots: [
+      "/NutriPlan-1.png",
+      "/NutriPlan-2.png",
+      "/NutriPlan-3.png",
+    ],
     stack: ["JavaScript", "HTML5", "Bootstrap", "REST API"],
     github: "https://github.com/carolayman/Nutriplan",
     live: "https://carolayman.github.io/Nutriplan/",

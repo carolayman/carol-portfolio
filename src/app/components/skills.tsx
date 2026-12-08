@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import {
   Code2,
   Server,
@@ -15,7 +12,7 @@ const skillGroups = [
     title: "Frontend Development",
     description: "Building responsive and interactive web applications.",
     icon: Code2,
-    tab: "Frontend",
+    layout: "md:col-span-2 lg:col-span-4 border-primary bg-primary text-on-primary",
     skills: [
       "React.js",
       "Next.js",
@@ -38,7 +35,7 @@ const skillGroups = [
     title: "Backend Development",
     description: "Developing server-side applications and RESTful APIs.",
     icon: Server,
-    tab: "Backend",
+    layout: "lg:col-span-2 border-shape bg-shape",
     skills: [
       "Python",
       "Django",
@@ -52,7 +49,7 @@ const skillGroups = [
     title: "Databases",
     description: "Working with relational databases and SQL.",
     icon: Database,
-    tab: "Databases",
+    layout: "lg:col-span-2 border-border bg-background/75",
     skills: [
       "SQL",
       "MySQL",
@@ -68,7 +65,7 @@ const skillGroups = [
     title: "AI & Data Science",
     description: "Exploring data science, machine learning, and deep learning.",
     icon: BrainCircuit,
-    tab: "AI & Data",
+    layout: "lg:col-span-2 border-border bg-background/75",
     skills: [
       "Machine Learning",
       "Deep Learning",
@@ -81,7 +78,7 @@ const skillGroups = [
     title: "Programming & CS Fundamentals",
     description: "Core programming concepts and problem-solving foundations.",
     icon: Laptop,
-    tab: "CS Basics",
+    layout: "lg:col-span-2 border-border bg-background/75",
     skills: [
       "C",
       "C++",
@@ -95,7 +92,7 @@ const skillGroups = [
     title: "Tools & Workflow",
     description: "Tools I use for development, testing, and collaboration.",
     icon: Wrench,
-    tab: "Tools",
+    layout: "md:col-span-2 lg:col-span-6 border-border bg-background/75",
     skills: [
       "Git",
       "GitHub",
@@ -108,9 +105,6 @@ const skillGroups = [
 ];
 
 export default function Skills() {
-  const [active, setActive] = useState(0);
-  const { title, description, icon: Icon, skills } = skillGroups[active];
-
   return (
     <section id="skills" aria-labelledby="skills-title" className="border-t border-border">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
@@ -125,46 +119,46 @@ export default function Skills() {
           fundamentals I use across different areas of software development.
         </p>
 
-        <div role="group" aria-label="Skill categories" className="mt-10 flex flex-wrap gap-2">
-          {skillGroups.map((group, index) => (
-            <button
-              key={group.tab}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-pressed={active === index}
-              className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-semibold transition duration-300 ${
-                active === index
-                  ? "border-primary bg-primary text-on-primary shadow-lg shadow-primary/30"
-                  : "border-border bg-background/70 backdrop-blur-md hover:-translate-y-0.5 hover:border-primary hover:text-primary"
-              }`}
-            >
-              <group.icon size={17} aria-hidden="true" />
-              {group.tab}
-            </button>
-          ))}
-        </div>
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {skillGroups.map(({ title, description, icon: Icon, layout, skills }, index) => {
+            const featured = index === 0;
 
-        <div data-reveal className="mt-5">
-          <div key={title} className="grid animate-rise grid-cols-1 gap-4 lg:grid-cols-[1fr_2fr]">
-            <div className="relative overflow-hidden rounded-3xl bg-primary p-8 text-on-primary lg:min-h-80">
-              <Icon size={36} strokeWidth={1.6} aria-hidden="true" />
-              <h3 className="mt-6 font-display text-3xl font-extrabold">{title}</h3>
-              <p className="mt-3 leading-7">{description}</p>
-              <Icon size={190} strokeWidth={0.8} aria-hidden="true" className="absolute -bottom-10 -right-8 opacity-15" />
-            </div>
+            return (
+              <article
+                data-reveal
+                key={title}
+                className={`rounded-3xl border p-7 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-xl hover:shadow-primary/15 ${layout}`}
+              >
+                <Icon
+                  size={featured ? 36 : 28}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                  className={featured ? "" : "text-primary"}
+                />
+                <h3 className={`mt-5 font-display font-extrabold ${featured ? "text-3xl" : "text-xl"}`}>
+                  {title}
+                </h3>
+                <p className={`mt-2 text-sm leading-6 ${featured ? "" : "text-secondary"}`}>
+                  {description}
+                </p>
 
-            <ul className="grid grid-cols-2 content-start gap-3 rounded-3xl border border-border bg-background/70 p-5 backdrop-blur-md sm:grid-cols-3 sm:p-8">
-              {skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="flex items-center gap-3 rounded-2xl bg-shape px-4 py-4 text-sm font-semibold transition hover:-translate-y-1 hover:bg-primary hover:text-on-primary"
-                >
-                  <span aria-hidden="true">✦</span>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </div>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className={`rounded-full font-semibold transition-colors ${
+                        featured
+                          ? "bg-on-primary px-4 py-2 text-sm text-primary"
+                          : "border border-border bg-background px-3 py-1.5 text-xs hover:border-primary hover:bg-primary hover:text-on-primary"
+                      }`}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
