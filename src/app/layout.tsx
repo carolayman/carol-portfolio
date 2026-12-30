@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Carol Ayman Portfolio",
     images: [
       {
-        url: "/opengraph.png",
+        url: "/opengraph-v2.png",
         width: 1200,
         height: 630,
         alt: "Carol Ayman - Junior Software Engineer (React / Next.js)",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Carol Ayman | Junior Software Engineer (React / Next.js)",
     description:
       "Python, Django, React.js and Next.js projects. Open to work as a Junior Software Engineer.",
-    images: ["/opengraph.png"],
+    images: ["/opengraph-v2.png"],
   },
 };
 
