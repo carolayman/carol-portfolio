@@ -36,7 +36,7 @@ export default function Home() {
             </h1>
 
             <h2 className="mt-10 animate-rise [animation-delay:300ms] font-display text-xl font-bold sm:text-2xl md:text-3xl">
-              Junior Frontend Developer (React / Next.js)
+              Junior Software Engineer
             </h2>
             <p className="mt-4 animate-rise [animation-delay:420ms] max-w-lg text-lg leading-8 text-secondary">
               I build modern, responsive, and user-friendly web experiences. I

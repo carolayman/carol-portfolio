@@ -75,7 +75,7 @@ export default function Contact() {
             Let&apos;s work <span className="text-primary">together.</span>
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-secondary sm:text-base">
-            I&apos;m open to Junior Frontend Developer opportunities, especially
+            I&apos;m open to Junior Software Engineer opportunities, especially
             in React.js and Next.js. Have a project or opportunity in mind?
             Let&apos;s talk.
           </p>

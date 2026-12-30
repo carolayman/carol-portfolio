@@ -17,15 +17,15 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://carol-portfolio-blue.vercel.app"),
   title: {
-    default: "Carol Ayman | Junior Frontend Developer (React / Next.js)",
+    default: "Carol Ayman | Junior Software Engineer",
     template: "%s | Carol Ayman",
   },
   description:
-    "Carol Ayman Kamel is a Junior Frontend Developer specializing in React.js, Next.js, and TypeScript.",
+    "Carol Ayman Kamel is a Junior Software Engineer specializing in React.js, Next.js, and TypeScript.",
   openGraph: {
-    title: "Carol Ayman | Junior Frontend Developer (React / Next.js)",
+    title: "Carol Ayman | Junior Software Engineer",
     description:
-      "React.js, Next.js and TypeScript projects. Open to work as a Junior Frontend Developer.",
+      "React.js, Next.js and TypeScript projects. Open to work as a Junior Software Engineer.",
     url: "https://carol-portfolio-blue.vercel.app",
     siteName: "Carol Ayman Portfolio",
     images: [
@@ -33,16 +33,16 @@ export const metadata: Metadata = {
         url: "/opengraph.png",
         width: 1200,
         height: 630,
-        alt: "Carol Ayman - Junior Frontend Developer",
+        alt: "Carol Ayman - Junior Software Engineer",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Carol Ayman | Junior Frontend Developer (React / Next.js)",
+    title: "Carol Ayman | Junior Software Engineer",
     description:
-      "React.js, Next.js and TypeScript projects. Open to work as a Junior Frontend Developer.",
+      "React.js, Next.js and TypeScript projects. Open to work as a Junior Software Engineer.",
     images: ["/opengraph.png"],
   },
 };
