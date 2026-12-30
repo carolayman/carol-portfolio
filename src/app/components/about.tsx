@@ -1,15 +1,15 @@
 const details = [
   {
-    title: "Frontend",
-    text: "I enjoy working with React, Next.js, and TypeScript, turning ideas into responsive interfaces and building reusable components with attention to detail.",
+    title: "Backend",
+    text: "I work with Python, Django and Django REST Framework, building REST APIs with JWT authentication, role-based permissions and SQL databases.",
   },
   {
-    title: "The bigger picture",
-    text: "My background in backend development helps me connect APIs and build complete user experiences.",
+    title: "Frontend",
+    text: "I also enjoy working with React, Next.js and TypeScript, connecting APIs to responsive, user-friendly interfaces.",
   },
   {
     title: "Always learning",
-    text: "I’m always curious, always learning, and excited to grow as a developer.",
+    text: "I’m always curious, always learning, and excited to grow as a software engineer.",
   },
 ];
 
@@ -35,9 +35,8 @@ export default function About() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <div data-reveal className="flex items-center rounded-3xl bg-shape p-8 md:col-span-2 md:row-span-2 lg:p-12">
             <p className="font-display text-2xl font-semibold leading-snug sm:text-4xl sm:leading-tight">
-              I&apos;m a Computer Science graduate with a passion for frontend
-              development and creating web experiences that are both functional
-              and enjoyable to use.
+              I&apos;m a Computer Science graduate who builds backend services with
+              Python and Django, and web interfaces with React and Next.js.
             </p>
           </div>
 

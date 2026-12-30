@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     template: "%s | Carol Ayman",
   },
   description:
-    "Carol Ayman Kamel is a Junior Software Engineer specializing in React.js, Next.js, and TypeScript.",
+    "Carol Ayman Kamel is a Junior Software Engineer working with Python, Django REST Framework, React.js and Next.js.",
   openGraph: {
     title: "Carol Ayman | Junior Software Engineer",
     description:
-      "React.js, Next.js and TypeScript projects. Open to work as a Junior Software Engineer.",
+      "Python, Django, React.js and Next.js projects. Open to work as a Junior Software Engineer.",
     url: "https://carol-portfolio-blue.vercel.app",
     siteName: "Carol Ayman Portfolio",
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Carol Ayman | Junior Software Engineer",
     description:
-      "React.js, Next.js and TypeScript projects. Open to work as a Junior Software Engineer.",
+      "Python, Django, React.js and Next.js projects. Open to work as a Junior Software Engineer.",
     images: ["/opengraph.png"],
   },
 };

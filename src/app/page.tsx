@@ -39,8 +39,8 @@ export default function Home() {
               Junior Software Engineer
             </h2>
             <p className="mt-4 animate-rise [animation-delay:420ms] max-w-lg text-lg leading-8 text-secondary">
-              I build modern, responsive, and user-friendly web experiences. I
-              enjoy turning ideas into clean, functional interfaces.
+              I build REST APIs with Python and Django, and responsive web
+              interfaces with React and Next.js.
             </p>
 
             <div className="mt-8 animate-rise [animation-delay:540ms] flex flex-wrap items-center gap-6">

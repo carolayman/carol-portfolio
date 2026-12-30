@@ -76,7 +76,7 @@ export default function Contact() {
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-secondary sm:text-base">
             I&apos;m open to Junior Software Engineer opportunities, especially
-            in React.js and Next.js. Have a project or opportunity in mind?
+            in backend and full-stack development. Have a project or opportunity in mind?
             Let&apos;s talk.
           </p>
         </div>
