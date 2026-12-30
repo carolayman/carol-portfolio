@@ -36,7 +36,7 @@ export default function Home() {
             </h1>
 
             <h2 className="mt-10 animate-rise [animation-delay:300ms] font-display text-xl font-bold sm:text-2xl md:text-3xl">
-              Junior Software Engineer
+              Junior Software Engineer (React / Next.js)
             </h2>
             <p className="mt-4 animate-rise [animation-delay:420ms] max-w-lg text-lg leading-8 text-secondary">
               I build REST APIs with Python and Django, and responsive web
